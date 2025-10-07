@@ -4,8 +4,11 @@ import heartFilled from "../assets/heart-regular.svg";
 import heartOutline from "../assets/heart-solid.svg";
 import { useParams } from "react-router-dom";
 import useFetch from "../hooks/useFetch";
+import { useNavigate } from "react-router-dom";
 
 export default function ProductDetail() {
+  const navigate = useNavigate();
+
   const { id } = useParams();
   const { favourites, toggleFavourite } = useContext(FavouritesContext);
 
@@ -45,6 +48,18 @@ export default function ProductDetail() {
         <strong>Rating:</strong> rate: {product.rating?.rate} | count:{" "}
         {product.rating?.count}
       </p>
+
+      <span
+        onClick={() => navigate("/")}
+        style={{
+          cursor: "pointer",
+          color: "#1e90ff",
+          textDecoration: "underline",
+          fontWeight: "bold",
+        }}
+      >
+        Back to All Products
+      </span>
     </div>
   );
 }
