@@ -1,0 +1,269 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 0 10px;
+}
+
+/* CATEGORY LIST STYLING */
+.category-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 10px 20px 10px;
+}
+
+.category-list button {
+  padding: 8px 15px;
+  font-size: 22px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  background-color: #f0f0f0;
+  transition: all 0.3s ease;
+  font-weight: bold;
+}
+
+.category-list button:hover {
+  background-color: #007bff;
+  color: white;
+}
+
+.category-list .active {
+  background-color: #007bff;
+  color: white;
+}
+
+/* PRODUCT LIST STYLING */
+.product-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 0 10px;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  width: 300px;
+  min-height: 400px;
+}
+
+.product-card .image-wrapper {
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.product-card img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.product-card p {
+  margin: 5px 0;
+  text-align: center;
+}
+
+.product-detail {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 15px 20px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  font-family: Arial, sans-serif;
+}
+
+.product-detail h2 {
+  font-size: 22px;
+  margin-bottom: 10px;
+  color: #333;
+  text-align: center;
+}
+
+.product-detail-image {
+  display: block;
+  max-width: 100%;
+  height: 290px;
+  margin: 0 auto 10px auto;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+.product-detail p {
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 12px 0;
+  color: #444;
+}
+
+.product-detail strong {
+  color: #222;
+}
+
+.product-detail p:nth-child(4) strong {
+  color: #007bff;
+}
+
+.product-detail p:nth-child(5) strong {
+  color: #28a745;
+}
+
+.product-detail p:last-child {
+  font-weight: bold;
+  color: #ff9800;
+  margin-top: 20px;
+  font-size: 18px;
+  text-align: center;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1200px) {
+  .product-card {
+    flex: 1 1 calc(33.333% - 15px); /* 3 cards per row */
+  }
+}
+
+@media (max-width: 900px) {
+  .product-card {
+    flex: 1 1 calc(50% - 15px); /* 2 cards per row */
+  }
+  .category-list button {
+    font-size: 16px;
+    padding: 6px 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .product-card {
+    flex: 1 1 100%; /* 1 card per row */
+  }
+  .category-list {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .product-detail {
+    padding: 15px 20px;
+    margin: 20px;
+  }
+ 
+  .product-detail h2 {
+    font-size: 22px;
+  }
+
+  .product-detail-image {
+    max-width: 180px;
+  }
+
+  .product-detail p {
+    font-size: 14px;
+  }
+
+  .product-detail p:last-child {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .product-detail {
+    padding: 10px 15px;
+    margin: 10px;
+  }
+
+  .product-detail h2 {
+    font-size: 20px;
+    margin-top: 30px;
+  }
+
+  .product-detail-image {
+    max-width: 150px;
+  }
+
+  .product-detail p {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .product-detail p:last-child {
+    font-size: 14px;
+  }
+ 
+  .product-detail .heart-icon{
+    background: none;
+   
+   
+  }
+ 
+}
+
+/* heart-icon */
+.product-card {
+  position: relative;
+}
+
+.heart-icon {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  cursor: pointer;
+  background-color:white;
+  width: 40px;
+ 
+}
+
+
+
+.product-detail {
+  position: relative;
+}
+
+.product-detail .product-card {
+  position: relative;
+  display: inline-block;
+}
+
+.product-detail .heart-icon {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  cursor: pointer;
+}
+.main-nav {
+  display: flex;
+  justify-content: flex-end; 
+  gap: 20px;               
+  background-color: #1b7feb;
+  padding: 10px 20px;
+  margin-bottom: 10px;
+}
+
+.main-nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 22px;
+  font-weight: bold;
+}
+
